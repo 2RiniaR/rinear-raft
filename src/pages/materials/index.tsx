@@ -1,20 +1,11 @@
-import React from "react";
+import type { InferGetStaticPropsType } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { MicroCMSContentId, MicroCMSDate } from "microcms-js-sdk";
-import { InferGetStaticPropsType } from "next";
-import { client } from "../../libs/microcms/client";
-import { MaterialContent } from "../../libs/microcms/types";
-import {
-  convertToNextImageProps,
-  formatDisplayDateFromString,
-  formatExceededTimeFromString
-} from "../../libs/microcms/helpers";
+import { getSummaries, type Summary } from "libs/content";
+import { formatExceededTime, formatDisplayDate, mc } from "functions";
 import styles from "./index.module.scss";
-import { mc } from "functions";
 import { Footer, Meta, SideMenu } from "parts";
 import materialIconPic from "public/general/material-icon.png";
-import defaultThumbnailPic from "public/general/thumbnail-default.webp";
 import backgroundPic from "public/general/materials-background.jpg";
 
 const Page = ({ contents }: InferGetStaticPropsType<typeof getStaticProps>) => (
@@ -46,43 +37,25 @@ const Page = ({ contents }: InferGetStaticPropsType<typeof getStaticProps>) => (
   </div>
 );
 
-const ContentView = (content: MaterialContent & MicroCMSContentId & MicroCMSDate) => (
-  <Link
-    href={`/materials/${content.id}`}
-    className={mc(styles.item, content.attributes.includes("important") ? styles.important : "")}
-  >
+const ContentView = (content: Summary) => (
+  <Link href={`/materials/${content.id}`} className={mc(styles.item, content.important ? styles.important : "")}>
     <Image className={styles.icon} src={materialIconPic} alt="" width={150} />
-    <Image
-      className={styles.image}
-      {...convertToNextImageProps(content.thumbnail, 400, defaultThumbnailPic)}
-      alt={content.title}
-    />
+    <Image className={styles.image} src={content.thumbnail} width={400} alt={content.title} />
     <div className={styles.info}>
       <div className={styles.head}>
-        <div className={styles.releasedAt}>{formatDisplayDateFromString(content.releasedAt)}</div>
+        <div className={styles.releasedAt}>{formatDisplayDate(content.releasedAt)}</div>
         <div className={styles.title}>{content.title}</div>
       </div>
       <div className={styles.description}>{content.description}</div>
       <div className={styles.updatedAt} suppressHydrationWarning={true}>
-        {formatExceededTimeFromString(content.revisedAt)}
+        {formatExceededTime(content.revisedAt)}
       </div>
     </div>
   </Link>
 );
 
 export const getStaticProps = async () => {
-  const data = await client.getList<MaterialContent>({
-    endpoint: "materials",
-    queries: {
-      limit: 20
-    }
-  });
-
-  return {
-    props: {
-      contents: data.contents
-    }
-  };
+  return { props: { contents: await getSummaries("materials") } };
 };
 
 export default Page;

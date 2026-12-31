@@ -1,72 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
-
-<url>
-  <loc>https://www.rinear.net/</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>1.00</priority>
-</url>
-<url>
-  <loc>https://www.rinear.net/letters/declaration</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://www.rinear.net/letters</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://www.rinear.net/materials</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://www.rinear.net/materials/rinear-raft</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://www.rinear.net/materials/eyes</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://www.rinear.net/materials/kimifeel</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://www.rinear.net/materials/marvelous</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://www.rinear.net/materials/mage-simulator</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://www.rinear.net/materials/pon-bon-rush</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://www.rinear.net/materials/busters-mission</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://www.rinear.net/materials/maze-escape</loc>
-  <lastmod>2022-07-04T04:45:33+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.rinear.net/</loc></url>
+  <url><loc>https://www.rinear.net/letters</loc></url>
+  <url><loc>https://www.rinear.net/materials</loc></url>
+  <url><loc>https://www.rinear.net/letters/001</loc></url>
+  <url><loc>https://www.rinear.net/letters/002</loc></url>
+  <url><loc>https://www.rinear.net/letters/003</loc></url>
+  <url><loc>https://www.rinear.net/letters/fbys7uj28ng9</loc></url>
+  <url><loc>https://www.rinear.net/materials/busters-mission</loc></url>
+  <url><loc>https://www.rinear.net/materials/eyes</loc></url>
+  <url><loc>https://www.rinear.net/materials/kimifeel</loc></url>
+  <url><loc>https://www.rinear.net/materials/mage-simulator</loc></url>
+  <url><loc>https://www.rinear.net/materials/marvelous</loc></url>
+  <url><loc>https://www.rinear.net/materials/maze-escape</loc></url>
+  <url><loc>https://www.rinear.net/materials/popcorn-chef</loc></url>
+  <url><loc>https://www.rinear.net/materials/rinear-raft</loc></url>
+  <url><loc>https://www.rinear.net/materials/shadow</loc></url>
 </urlset>

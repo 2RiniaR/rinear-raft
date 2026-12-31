@@ -1,7 +1,7 @@
 import dayjs, { OpUnitType, QUnitType } from "dayjs";
 
-export function formatExceededTime(from: Date, to: Date): string {
-  const fromTime = dayjs(from);
+export function formatExceededTime(to: string): string {
+  const fromTime = dayjs();
   const toTime = dayjs(to);
 
   if (fromTime.diff(toTime) < 0) return "---";
@@ -21,7 +21,7 @@ export function formatExceededTime(from: Date, to: Date): string {
   return finalExpression.display(0);
 }
 
-export function formatDisplayDate(date: Date | undefined): string {
+export function formatDisplayDate(date: string | undefined): string {
   if (date === undefined) return "----.--.--";
   return dayjs(date).format("YYYY.MM.DD");
 }

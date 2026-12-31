@@ -1,10 +1,9 @@
-import React from "react";
 import Image from "next/image";
 import styles from "./404.module.scss";
 import { Meta, SideMenu } from "parts";
 import backgroundPic from "public/general/thumbnail-locked.webp";
 
-const Page = (): JSX.Element => {
+const Page = () => {
   return (
     <>
       <Meta

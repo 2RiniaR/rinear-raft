@@ -4,36 +4,21 @@ type MetaProps = {
   pageTitle?: string;
   pageType?: "website" | "article";
   pageDescription?: string;
-  pagePath?: string;
-  pageImgPath?: string;
+  pagePath: string;
+  pageImgPath: string;
 };
-
-function isFullUrl(url: string | undefined): boolean {
-  if (url === undefined) {
-    return false;
-  }
-
-  try {
-    new URL(url);
-  } catch (e: unknown) {
-    if (e instanceof TypeError) return false;
-    throw e;
-  }
-
-  return true;
-}
 
 export const Meta = ({ pageTitle, pageType, pageDescription, pagePath, pageImgPath }: MetaProps) => {
   const siteName = "RineaRの筏";
-  const siteDomain = "rinear.net";
-  const siteBaseUrl = "https://rinear.net";
+  const siteDomain = "www.rinear.net";
+  const siteBaseUrl = `https://${siteDomain}`;
 
   const title = pageTitle ? `${pageTitle} | ${siteName}` : siteName;
   const description = pageDescription ? pageDescription : "";
   const url = siteBaseUrl + pagePath;
   const type = pageType ?? "website";
 
-  const imgUrl = isFullUrl(pageImgPath) ? pageImgPath : siteBaseUrl + pageImgPath;
+  const imgUrl = new URL(pageImgPath, siteBaseUrl).href;
   const imgWidth = 1280;
   const imgHeight = 640;
   const twitterId = "14RineaR";
@@ -46,9 +31,8 @@ export const Meta = ({ pageTitle, pageType, pageDescription, pagePath, pageImgPa
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
       <meta property="og:type" content={type} />
-      <meta property="og:site_name" content={title} />
+      <meta property="og:site_name" content={siteName} />
       <meta property="og:description" content={description} />
-      <meta property="og:type" content="website" />
       <meta property="og:image" content={imgUrl} />
       <meta property="og:image:width" content={String(imgWidth)} />
       <meta property="og:image:height" content={String(imgHeight)} />

@@ -13,6 +13,7 @@
 
 # next.js
 /.next/
+/next-env.d.ts
 /out/
 
 # production
@@ -39,3 +40,5 @@ yarn-error.log*
 /tools/image-converter/*.png
 /tools/image-converter/*.jpg
 /tools/image-converter/*.bmp
+*.tsbuildinfo
+/drafts/
