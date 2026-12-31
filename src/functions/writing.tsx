@@ -1,5 +1,3 @@
-import React from "react";
-
 type RubyProps = {
   writing: string;
   reading: string;

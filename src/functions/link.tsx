@@ -1,10 +1,6 @@
-import React from "react";
+import type { ComponentPropsWithoutRef } from "react";
 
-type ExternalLinkProps = {
-  children: React.ReactNode;
-} & React.DetailedHTMLProps<React.AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>;
-
-export const ExternalLink = ({ children, ...props }: ExternalLinkProps): JSX.Element => (
+export const ExternalLink = ({ children, ...props }: ComponentPropsWithoutRef<"a">) => (
   <a {...props} rel="noreferrer noopener" target="_blank">
     {children}
   </a>

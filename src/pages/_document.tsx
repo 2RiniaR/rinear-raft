@@ -1,7 +1,6 @@
 import { Head, Html, Main, NextScript } from "next/document";
-import React from "react";
 
-const Document = (): JSX.Element => (
+const Document = () => (
   <Html lang="ja">
     <Head>
       <script

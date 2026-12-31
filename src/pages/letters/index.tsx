@@ -1,15 +1,11 @@
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { InferGetStaticPropsType } from "next";
-import { MicroCMSContentId, MicroCMSDate } from "microcms-js-sdk";
-import { client } from "../../libs/microcms/client";
-import { LetterContent } from "../../libs/microcms/types";
-import { convertToNextImageProps, formatExceededTimeFromString } from "../../libs/microcms/helpers";
+import { getSummaries, type Summary } from "libs/content";
+import { formatExceededTime } from "functions";
 import styles from "./index.module.scss";
 import { Footer, Meta, SideMenu } from "parts";
 import letterIconPic from "public/general/letter-icon.png";
-import defaultThumbnailPic from "public/general/thumbnail-default.webp";
 import backgroundPic from "public/general/letters-background.png";
 
 const Page = ({ contents }: InferGetStaticPropsType<typeof getStaticProps>) => (
@@ -41,37 +37,22 @@ const Page = ({ contents }: InferGetStaticPropsType<typeof getStaticProps>) => (
   </div>
 );
 
-const ContentView = (content: LetterContent & MicroCMSContentId & MicroCMSDate) => (
+const ContentView = (content: Summary) => (
   <Link href={`/letters/${content.id}`} className={styles.item}>
     <Image className={styles.icon} src={letterIconPic} alt="" width={150} />
-    <Image
-      className={styles.image}
-      {...convertToNextImageProps(content.thumbnail, 300, defaultThumbnailPic)}
-      alt={content.title}
-    />
+    <Image className={styles.image} src={content.thumbnail} width={300} alt={content.title} />
     <div className={styles.info}>
       <div className={styles.title}>{content.title}</div>
       <div className={styles.description}>{content.description}</div>
       <div className={styles.updatedAt} suppressHydrationWarning={true}>
-        {formatExceededTimeFromString(content.revisedAt)}
+        {formatExceededTime(content.revisedAt)}
       </div>
     </div>
   </Link>
 );
 
 export const getStaticProps = async () => {
-  const data = await client.getList<LetterContent>({
-    endpoint: "letters",
-    queries: {
-      limit: 20
-    }
-  });
-
-  return {
-    props: {
-      contents: data.contents
-    }
-  };
+  return { props: { contents: await getSummaries("letters") } };
 };
 
 export default Page;

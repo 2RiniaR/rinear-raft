@@ -1,4 +1,3 @@
-import React from "react";
 import Image, { ImageProps } from "next/image";
 import Link from "next/link";
 import styles from "./index.module.scss";
@@ -19,15 +18,15 @@ import storyL3Pic from "public/home/letter2.png";
 import storyM2Pic from "public/home/material1.webp";
 import storyM3Pic from "public/home/material2.webp";
 
-const Page = (): JSX.Element => {
-  const [onLoadingComplete, loadingProgress, hasLoadingCompleted] = useLoading(16);
+const Page = () => {
+  const [onLoad, loadingProgress, hasLoadingCompleted] = useLoading(16);
   const [conceptCheckpointRef, hasPassedConcept] = useCheckpoint();
   const [messageCheckpointRef, hasPassedMessage] = useCheckpoint();
   const [lettersCheckpointRef, hasPassedLetters] = useCheckpoint<HTMLAnchorElement>();
   const [materialsCheckpointRef, hasPassedMaterials] = useCheckpoint<HTMLAnchorElement>();
 
-  const loadRequired: Pick<ImageProps, "onLoadingComplete" | "loading"> = {
-    onLoadingComplete: onLoadingComplete,
+  const loadRequired: Pick<ImageProps, "onLoad" | "loading"> = {
+    onLoad,
     loading: "eager"
   };
 

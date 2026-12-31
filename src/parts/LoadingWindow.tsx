@@ -1,4 +1,3 @@
-import React from "react";
 import styles from "./LoadingWindow.module.scss";
 import { mc } from "functions";
 
@@ -7,7 +6,7 @@ type Props = {
   progress: number;
 };
 
-export const LoadingWindow = ({ loading, progress }: Props): JSX.Element => (
+export const LoadingWindow = ({ loading, progress }: Props) => (
   <div className={mc(styles.screen, loading ? styles.loading : styles.completed)}>
     <div className={styles.animation}>
       <div className={styles.fall} />
